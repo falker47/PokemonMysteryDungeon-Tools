@@ -44,8 +44,8 @@ Rescue Team and Explorers do **not** use the same internal Pokémon numbering. T
 Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/falker47/PokemonMysteryDungeon-SavEditor.git
-cd PokemonMysteryDungeon-SavEditor
+git clone https://github.com/falker47/PokemonMysteryDungeon-Tools.git
+cd PokemonMysteryDungeon-Tools/apps/save-editor
 npm ci
 npm run dev
 ```
@@ -73,11 +73,12 @@ The round-trip comparison covers the fields explicitly included in the verificat
 - save-format implementations under [`src/save/`](src/save/)
 - localized game resources under [`public/resources/`](public/resources/)
 - preserved SkyEditor source, resources, and historical tests under [`legacy/`](legacy/)
+- one-off save-format research scripts and their outputs under [`tools/research/`](tools/research/); they are not part of the build and read paths relative to `apps/save-editor/`, so run them from there
 
 ## Provenance and licensing
 
 This project is a modern refactor/continuation of **SkyEditor.SaveEditor** by Evan Dixon and contributors. The legacy source is intentionally preserved for traceability.
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for provenance details and [`legacy/LICENSE`](legacy/LICENSE) for the MIT license retained with the legacy code.
+See [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) for provenance details and [`legacy/LICENSE`](legacy/LICENSE) for the MIT license retained with the legacy code.
 
 The repository root currently does **not** declare a blanket license for all modern code, so the previous README statement that the entire repository was MIT-licensed was too broad.

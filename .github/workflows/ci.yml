@@ -10,9 +10,12 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  save-editor:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/save-editor
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,6 +25,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: apps/save-editor/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -31,3 +35,26 @@ jobs:
 
       - name: Verify save parsing and round trips
         run: npm run verify:saves
+
+  reverse-quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/reverse-quiz
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/reverse-quiz/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, validate data and build
+        run: npm run check

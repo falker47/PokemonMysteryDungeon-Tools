@@ -1,4 +1,7 @@
+# Live Save Editor site (pokemonmysterydungeon-saveditor.netlify.app).
+# The app moved to apps/save-editor; command and publish are relative to base.
 [build]
+  base = "apps/save-editor"
   command = "npm run build"
   publish = "dist"
 

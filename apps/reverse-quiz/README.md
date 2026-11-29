@@ -1,6 +1,6 @@
 # PMD Reverse Quiz
 
-![PMD Reverse Quiz Hero](pmd-app/public/hero-preview.webp)
+![PMD Reverse Quiz Hero](public/hero-preview.webp)
 
 A bilingual answer guide for the personality quizzes in classic **Pokémon Mystery Dungeon** games. Select a game, target Pokémon, and gender to see the required nature and which answers award the most points to it.
 
@@ -41,29 +41,31 @@ Because the final nature is determined by cumulative scores, random question sel
 
 ## Project structure
 
+This app lives in `apps/reverse-quiz/` of the [PokemonMysteryDungeon-Tools](../../README.md) repository.
+
 ```
-├── README.md
-└── pmd-app/
-    ├── public/
-    │   ├── data/
-    │   │   ├── questions_db.json
-    │   │   ├── questions_db_it.json
-    │   │   └── starters_map.json
-    │   ├── pokemon-pics/
-    │   └── hero-preview.webp
-    ├── src/
-    │   ├── components/
-    │   ├── contexts/
-    │   ├── utils/
-    │   └── App.jsx
-    └── package.json
+apps/reverse-quiz/
+├── public/
+│   ├── data/
+│   │   ├── questions_db.json
+│   │   ├── questions_db_it.json
+│   │   └── starters_map.json
+│   ├── pokemon-pics/
+│   └── hero-preview.webp
+├── scripts/
+├── src/
+│   ├── components/
+│   ├── contexts/
+│   ├── utils/
+│   └── App.jsx
+└── package.json
 ```
 
 ## Local development
 
 ```bash
-cd pmd-app
-npm install
+cd apps/reverse-quiz
+npm ci
 npm run dev
 ```
 

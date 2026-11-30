@@ -23,7 +23,13 @@
         "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
-        "noFallthroughCasesInSwitch": true
+        "noFallthroughCasesInSwitch": true,
+        /* shared/ at the repository root; Vite resolves the same alias */
+        "paths": {
+            "@shared/*": [
+                "../../shared/*"
+            ]
+        }
     },
     "include": [
         "src"

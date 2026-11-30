@@ -7,19 +7,11 @@ import { ItemsTab } from './ItemsTab';
 import { PokemonTab } from './PokemonTab';
 import { DataManager } from '../utils/DataManager';
 import { useTranslation } from '../hooks/useTranslation';
+import { ToolNav } from '@shared/ToolNav';
+import { ToolFooter } from '@shared/ToolFooter';
+import { readLang, saveLang } from '@shared/lang';
 
-const Footer = () => (
-    <footer style={{ marginTop: '1.5rem', textAlign: 'center', padding: '1rem', fontSize: '0.9rem', opacity: 0.8 }}>
-        <a
-            href="https://falker47.github.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-link"
-        >
-            &copy; {new Date().getFullYear()} Maurizio Falconi - falker47
-        </a>
-    </footer>
-);
+const LANGUAGES = ['en', 'fr', 'de', 'it', 'es'] as const;
 
 export const SaveEditor: React.FC = () => {
     const [saveFile, setSaveFile] = useState<SaveFile | null>(null);
@@ -27,12 +19,23 @@ export const SaveEditor: React.FC = () => {
     const [activeTab, setActiveTab] = useState<string>('general');
     const [, setUpdateKey] = useState<number>(0);
     const [dataLoaded, setDataLoaded] = useState(false);
-    const [language, setLanguage] = useState(localStorage.getItem('pmd-save-editor-language') || 'en');
+    const [language, setLanguage] = useState<string>(() => readLang(LANGUAGES));
     const { t } = useTranslation(language);
 
     useEffect(() => {
         DataManager.getInstance().setLanguage(language).then(() => setDataLoaded(true));
     }, []);
+
+    // The top bar now opens the other tool in this tab: ask before an open save is lost.
+    useEffect(() => {
+        if (!saveFile) return;
+        const keep = (event: BeforeUnloadEvent) => {
+            event.preventDefault();
+            event.returnValue = '';
+        };
+        window.addEventListener('beforeunload', keep);
+        return () => window.removeEventListener('beforeunload', keep);
+    }, [saveFile]);
 
     const handleFileLoaded = (data: Uint8Array, name: string) => {
         const detectedSave = detectSaveFile(data);
@@ -57,7 +60,7 @@ export const SaveEditor: React.FC = () => {
 
     const handleLanguageChange = async (lang: string) => {
         setLanguage(lang);
-        localStorage.setItem('pmd-save-editor-language', lang);
+        saveLang(lang);
         setDataLoaded(false);
         await DataManager.getInstance().setLanguage(lang);
         setDataLoaded(true);
@@ -96,29 +99,40 @@ export const SaveEditor: React.FC = () => {
         // But let's keep it simple.
     };
 
+    // Top bar and title shared with the Reverse Quiz, above whichever view is showing.
+    const page = (view: React.ReactNode) => (
+        <>
+            <ToolNav current="save-editor" language={language} languages={LANGUAGES} onLanguageChange={handleLanguageChange} />
+            <div className="app-container">
+                <h1 className="pmd-title">Save Editor</h1>
+                {view}
+            </div>
+        </>
+    );
+
     if (!saveFile) {
-        return (
+        return page(
             <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', justifyContent: 'center' }}>
-                <FileUpload onFileLoaded={handleFileLoaded} currentLanguage={language} onLanguageChange={handleLanguageChange} />
-                <Footer />
+                <FileUpload onFileLoaded={handleFileLoaded} currentLanguage={language} />
+                <ToolFooter language={language} />
             </div>
         );
     }
 
     if (!dataLoaded) {
-        return (
+        return page(
             <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', justifyContent: 'center' }}>
                 <div className="card">{t('LoadingGameData')}</div>
-                <Footer />
+                <ToolFooter language={language} />
             </div>
         );
     }
 
-    return (
+    return page(
         <div>
             <div className="card" style={{ padding: '0.8em', marginBottom: '0.5em' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5em', marginBottom: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #646cff', paddingBottom: '0.3em', flexWrap: 'wrap', gap: '10px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgb(var(--pmd-frame-rgb) / 0.35)', paddingBottom: '0.3em', flexWrap: 'wrap', gap: '10px' }}>
                         <h2 style={{ margin: 0, border: 'none', padding: 0, flex: 1, minWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginRight: '1rem', fontSize: '1.5rem' }} title={`${t('Editing')} ${fileName}`}>
                             {t('Editing')} {fileName}
                         </h2>
@@ -151,7 +165,7 @@ export const SaveEditor: React.FC = () => {
                             </div>
                         </div>
                         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                            <button onClick={handleDownload} style={{ width: '100%', backgroundColor: '#2e7d32', padding: '0.3em 0.8em' }}>{t('Download')}</button>
+                            <button onClick={handleDownload} style={{ width: '100%', backgroundColor: '#2e7d32', color: 'white', padding: '0.3em 0.8em' }}>{t('Download')}</button>
                         </div>
                     </div>
                 </div>
@@ -168,7 +182,7 @@ export const SaveEditor: React.FC = () => {
             {activeTab === 'pokemon' && (
                 <PokemonTab save={saveFile} onUpdate={forceUpdate} language={language} />
             )}
-            <Footer />
+            <ToolFooter language={language} />
         </div>
     );
 };

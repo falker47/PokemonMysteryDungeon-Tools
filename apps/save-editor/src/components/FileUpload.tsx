@@ -1,15 +1,13 @@
 import React, { useRef } from 'react';
 
-import { LanguageSelector } from './LanguageSelector';
 import { useTranslation } from '../hooks/useTranslation';
 
 interface FileUploadProps {
     onFileLoaded: (data: Uint8Array, fileName: string) => void;
     currentLanguage: string;
-    onLanguageChange: (lang: string) => void;
 }
 
-export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLanguage, onLanguageChange }) => {
+export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLanguage }) => {
     const { t } = useTranslation(currentLanguage);
     const fileInput = useRef<HTMLInputElement>(null);
 
@@ -51,10 +49,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLan
 
     return (
         <div className="card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1em' }}>
-                <h2 style={{ margin: 0, border: 'none', padding: 0, fontSize: '1.2rem' }}>{t('LoadSaveFile')}</h2>
-                <LanguageSelector currentLanguage={currentLanguage} onLanguageChange={onLanguageChange} />
-            </div>
+            <h2 style={{ margin: '0 0 1em', border: 'none', padding: 0, fontSize: '1.2rem' }}>{t('LoadSaveFile')}</h2>
             <div
                 className="file-upload"
                 onClick={() => fileInput.current?.click()}
@@ -90,24 +85,9 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLan
                     </p>
                 </div>
             </div>
-            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <a
-                    href="https://pokemonmysterydungeon-reversequiz.netlify.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="quiz-button"
-                >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                        <line x1="12" y1="17" x2="12.01" y2="17" />
-                    </svg>
-                    {t('ReverseQuiz')}
-                </a>
-            </div>
             <div className="card" style={{ marginTop: '0.5rem' }}>
                 <div style={{ textAlign: 'left', maxWidth: '600px', margin: '0 auto' }}>
-                    <h3 style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.35rem', marginTop: 0, fontSize: '1.1rem' }}>
+                    <h3 style={{ borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.2)', paddingBottom: '0.35rem', marginTop: 0, fontSize: '1.1rem' }}>
                         {t('FeaturesTitle')}
                     </h3>
                     <ul style={{
@@ -120,7 +100,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLan
                     }}>
                         {['Feature1', 'Feature2', 'Feature3'].map((feature) => (
                             <li key={feature} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <span style={{ color: '#4CAF50' }}>✓</span> {t(feature)}
+                                <span style={{ color: 'var(--pmd-moss)' }}>✓</span> {t(feature)}
                             </li>
                         ))}
                     </ul>
@@ -129,10 +109,10 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoaded, currentLan
                 <div style={{
                     marginTop: '1rem',
                     padding: '0.8rem',
-                    backgroundColor: 'rgba(255, 193, 7, 0.1)',
-                    border: '1px solid rgba(255, 193, 7, 0.3)',
-                    borderRadius: '8px',
-                    color: '#ffc107',
+                    backgroundColor: 'rgb(var(--pmd-rune-rgb) / 0.1)',
+                    border: '1px solid rgb(var(--pmd-rune-rgb) / 0.35)',
+                    borderRadius: 'var(--pmd-radius-sm)',
+                    color: 'var(--pmd-rune)',
                     fontWeight: 'bold',
                     textAlign: 'center',
                     fontSize: '0.9rem'

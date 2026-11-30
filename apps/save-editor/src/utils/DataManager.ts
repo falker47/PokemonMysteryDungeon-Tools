@@ -91,7 +91,7 @@ export class DataManager {
 
     private async loadItems(prefix: string) {
         try {
-            const response = await fetch(`/resources/${this.currentLanguage}/${prefix}Items.txt`);
+            const response = await fetch(`${import.meta.env.BASE_URL}resources/${this.currentLanguage}/${prefix}Items.txt`);
             if (!response.ok) throw new Error("404");
             const text = await response.text();
             this.items = this.parseResource(text);
@@ -104,7 +104,7 @@ export class DataManager {
 
     private async loadPokemon(prefix: string) {
         try {
-            const response = await fetch(`/resources/${this.currentLanguage}/${prefix}Pokemon.txt`);
+            const response = await fetch(`${import.meta.env.BASE_URL}resources/${this.currentLanguage}/${prefix}Pokemon.txt`);
             if (!response.ok) throw new Error("404");
             const text = await response.text();
             const parsed = this.parseResource(text);
@@ -131,7 +131,7 @@ export class DataManager {
 
     private async loadMoves(prefix: string) {
         try {
-            const response = await fetch(`/resources/${this.currentLanguage}/${prefix}Moves.txt`);
+            const response = await fetch(`${import.meta.env.BASE_URL}resources/${this.currentLanguage}/${prefix}Moves.txt`);
             if (!response.ok) throw new Error("404");
             const text = await response.text();
             this.moves = this.parseResource(text);

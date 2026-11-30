@@ -1,0 +1,17 @@
+{
+  "name": "pokemon-mystery-dungeon-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds and checks the combined GitHub Pages site. Each app keeps its own package.json under apps/.",
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "serve:site": "node scripts/serve-site.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

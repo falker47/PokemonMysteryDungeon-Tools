@@ -1,0 +1,68 @@
+name: Pages
+
+# Publishes the hub and both apps to https://falker47.github.io/PokemonMysteryDungeon-Tools/.
+# Needs Settings → Pages → Source: GitHub Actions.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/save-editor/package-lock.json
+            apps/reverse-quiz/package-lock.json
+
+      - name: Install the site check tools
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the site under /PokemonMysteryDungeon-Tools/
+        run: npm run build:site
+
+      # Only a site that passes the browser check gets deployed.
+      - name: Check the built site in Chromium
+        run: npm run check:site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

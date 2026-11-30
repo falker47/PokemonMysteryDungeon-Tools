@@ -116,3 +116,6 @@ build_log.txt
 build_diag.txt
 build_errors.log
 build_output.txt
+
+# Combined site check output
+site-screenshots/

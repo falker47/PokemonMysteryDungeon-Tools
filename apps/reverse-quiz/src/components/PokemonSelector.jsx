@@ -30,7 +30,7 @@ export default function PokemonSelector({ pokemonList, selected, onSelect }) {
 
                     <div className="w-10 h-10 sm:w-12 sm:h-12 relative">
                         <img
-                            src={`/pokemon-pics/${pokemon.toLowerCase()}.png`}
+                            src={`${import.meta.env.BASE_URL}pokemon-pics/${pokemon.toLowerCase()}.png`}
                             alt={pokemon}
                             className="w-full h-full object-contain filter drop-shadow-md"
                             onError={(e) => { e.target.src = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png'; /* Fallback to Pikachu */ }}

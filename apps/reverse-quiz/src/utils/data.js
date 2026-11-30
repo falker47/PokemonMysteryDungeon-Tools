@@ -4,8 +4,8 @@
  */
 export async function loadData() {
     const [startersRes, questionsRes] = await Promise.all([
-        fetch('/data/starters_map.json'),
-        fetch('/data/questions_db_it.json')
+        fetch(`${import.meta.env.BASE_URL}data/starters_map.json`),
+        fetch(`${import.meta.env.BASE_URL}data/questions_db_it.json`)
     ]);
 
     const starters = await startersRes.json();

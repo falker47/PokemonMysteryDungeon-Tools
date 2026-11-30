@@ -80,7 +80,7 @@ function InnerApp() {
       {/* Background Image */}
       <div
         className="fixed top-0 left-0 w-full h-[100lvh] z-[-1] bg-cover bg-center blur-sm scale-105"
-        style={{ backgroundImage: "url('/hero-preview16-9.jpg')" }}
+        style={{ backgroundImage: `url('${import.meta.env.BASE_URL}hero-preview16-9.jpg')` }}
       />
       {/* Dark Overlay for Readability */}
       <div className="fixed top-0 left-0 w-full h-[100lvh] z-[-1] bg-dungeon-dark/85" />

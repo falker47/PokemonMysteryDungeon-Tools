@@ -6,7 +6,7 @@
 
 A browser-based save editor for **Pokémon Mystery Dungeon: Red/Blue Rescue Team** and **Explorers of Time, Darkness, and Sky**.
 
-**Live app:** https://pokemonmysterydungeon-saveditor.netlify.app/
+**Live app:** https://falker47.github.io/PokemonMysteryDungeon-Tools/save-editor/ (part of [Pokémon Mystery Dungeon Tools](../../README.md))
 
 ## What it edits
 
@@ -50,6 +50,8 @@ npm ci
 npm run dev
 ```
 
+The top bar, footer, design tokens and language storage come from [`shared/`](../../shared/) at the repository root, imported through the Vite alias `@shared`.
+
 Create a production build:
 
 ```bash
@@ -77,8 +79,4 @@ The round-trip comparison covers the fields explicitly included in the verificat
 
 ## Provenance and licensing
 
-This project is a modern refactor/continuation of **SkyEditor.SaveEditor** by Evan Dixon and contributors. The legacy source is intentionally preserved for traceability.
-
-See [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) for provenance details and [`legacy/LICENSE`](legacy/LICENSE) for the MIT license retained with the legacy code.
-
-The repository root currently does **not** declare a blanket license for all modern code, so the previous README statement that the entire repository was MIT-licensed was too broad.
+This editor continues **SkyEditor.SaveEditor** by Evan Dixon and contributors; the legacy source stays under [`legacy/`](legacy/) with its MIT license. Provenance, licensing and the disclaimer are in the [root README](../../README.md#provenance-and-licensing) and [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).

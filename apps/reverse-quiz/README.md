@@ -4,7 +4,7 @@
 
 A bilingual answer guide for the personality quizzes in classic **Pokémon Mystery Dungeon** games. Select a game, target Pokémon, and gender to see the required nature and which answers award the most points to it.
 
-**Live demo:** https://pokemonmysterydungeon-reversequiz.netlify.app/
+**Live app:** https://falker47.github.io/PokemonMysteryDungeon-Tools/reverse-quiz/ (part of [Pokémon Mystery Dungeon Tools](../../README.md))
 
 > The quizzes are randomized. This tool helps steer the score toward a target nature; it cannot guarantee a specific final result on every run.
 
@@ -83,13 +83,11 @@ npm run check
 
 This runs ESLint, structural dataset validation, and a production build.
 
+The top bar, footer, design tokens and language storage come from [`shared/`](../../shared/) at the repository root, imported through the Vite alias `@shared`; the colors in `tailwind.config.js` map onto those tokens.
+
 ## Stack
 
 - React
 - Vite
 - Tailwind CSS
 - JavaScript
-
-## Disclaimer
-
-This is an unofficial fan-made utility. Pokémon and related names/assets belong to their respective rights holders.

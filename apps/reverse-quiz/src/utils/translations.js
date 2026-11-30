@@ -1,7 +1,7 @@
 export const translations = {
     en: {
         subtitle: "Guide the personality quiz toward your target Pokémon.",
-        title: "PMD REVERSE QUIZ",
+        title: "Reverse Quiz",
         gameVersion: "Game Version",
         gender: "Gender",
         male: "Male",
@@ -16,12 +16,11 @@ export const translations = {
         quizRandomNote: "The game asks only 8 random questions. Highlighted answers give the most points to the selected nature, so they improve your chances but cannot guarantee the final result.",
         skyOpeningQuestion: "Sky opening question",
         skyOpeningYes: "Answer Yes: for this gender it adds +4 to your target nature.",
-        skyOpeningNo: "Answer No: Yes would add +4 to other new-starter natures, not your target.",
-        footerText: "Maurizio Falconi - falker47"
+        skyOpeningNo: "Answer No: Yes would add +4 to other new-starter natures, not your target."
     },
     it: {
         subtitle: "Guida il quiz della personalità verso il Pokémon desiderato.",
-        title: "PMD REVERSE QUIZ",
+        title: "Reverse Quiz",
         gameVersion: "Versione del Gioco",
         gender: "Sesso",
         male: "Maschio",
@@ -36,8 +35,7 @@ export const translations = {
         quizRandomNote: "Il gioco propone solo 8 domande casuali. Le risposte evidenziate assegnano il maggior numero di punti alla natura scelta: aumentano le probabilità, ma non possono garantire il risultato finale.",
         skyOpeningQuestion: "Domanda iniziale di Cielo",
         skyOpeningYes: "Rispondi Sì: con questo sesso aggiunge +4 alla natura che stai cercando.",
-        skyOpeningNo: "Rispondi No: Sì aggiungerebbe +4 ad altre nature dei nuovi starter, non alla tua.",
-        footerText: "Maurizio Falconi - falker47"
+        skyOpeningNo: "Rispondi No: Sì aggiungerebbe +4 ad altre nature dei nuovi starter, non alla tua."
     }
 };
 

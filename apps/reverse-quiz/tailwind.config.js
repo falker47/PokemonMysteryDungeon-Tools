@@ -6,14 +6,16 @@ export default {
     ],
     theme: {
         extend: {
+            // Mapped onto shared/tokens.css; the -rgb channels keep modifiers like bg-dungeon-dark/85.
             colors: {
-                'dungeon-dark': '#2a303c', // Pokemon Dark Blue/Gray
-                'dungeon-panel': '#3d4451', // Lighter Slate
-                'dungeon-accent': '#ffcb05', // Pokemon Yellow
-                'dungeon-text': '#f3f4f6', // Light Gray/White
+                'dungeon-dark': 'rgb(var(--pmd-night-rgb) / <alpha-value>)',
+                'dungeon-panel': 'rgb(var(--pmd-stone-hi-rgb) / <alpha-value>)',
+                'dungeon-accent': 'rgb(var(--pmd-rune-rgb) / <alpha-value>)',
+                'dungeon-text': 'rgb(var(--pmd-text-rgb) / <alpha-value>)',
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
+                sans: ['var(--pmd-font-body)'],
+                pixel: ['var(--pmd-font-pixel)'],
             },
         },
     },

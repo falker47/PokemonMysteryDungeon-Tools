@@ -1,11 +1,12 @@
+/* Colors, fonts and radii come from shared/tokens.css (imported first in main.tsx). */
 :root {
-    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family: var(--pmd-font-body);
     line-height: 1.5;
     font-weight: 400;
 
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
+    color: var(--pmd-text);
+    background-color: var(--pmd-night);
+    scrollbar-color: rgb(var(--pmd-frame-rgb) / 0.35) var(--pmd-night);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -30,8 +31,8 @@ body::before {
     left: 0;
     width: 100%;
     height: 100vh;
-    background-color: #0f0f0f;
-    background-image: radial-gradient(circle at center, rgba(30, 30, 40, 0.8) 0%, rgba(10, 10, 15, 0.95) 100%), url('/app-background.jpg');
+    background-color: var(--pmd-night);
+    background-image: radial-gradient(circle at center, rgb(var(--pmd-stone-rgb) / 0.8) 0%, rgb(var(--pmd-shadow-rgb) / 0.95) 100%), url('/app-background.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -43,27 +44,35 @@ body::before {
     z-index: -1;
 }
 
+::selection {
+    background: var(--pmd-rune);
+    color: var(--pmd-night);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pmd-moss);
+    outline-offset: 2px;
+}
+
+/* The top bar spans the page; the editor column below keeps its content width. */
 #root {
-    max-width: 1280px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
     padding: 2rem;
     text-align: center;
 }
 
-h1 {
-    font-family: 'Impact', 'Arial Black', 'Arial', sans-serif;
-    color: #FFD700;
-    font-size: 3.5rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    line-height: 1.2;
+.app-container {
+    max-width: 1280px;
 }
 
 .card {
-    background: #1a1a1a;
-    border-radius: 8px;
+    background: var(--pmd-stone);
+    border: 1px solid rgb(var(--pmd-frame-rgb) / 0.18);
+    border-radius: var(--pmd-radius-md);
     padding: 1.5em;
     margin-bottom: 1em;
     text-align: left;
@@ -71,7 +80,7 @@ h1 {
 
 .card h2 {
     margin-top: 0;
-    border-bottom: 2px solid #646cff;
+    border-bottom: 2px solid rgb(var(--pmd-frame-rgb) / 0.35);
     padding-bottom: 0.5em;
 }
 
@@ -98,10 +107,11 @@ select,
 .searchable-select-trigger {
     width: 100%;
     padding: 0.5em;
-    border: 1px solid #333;
+    border: 1px solid rgb(var(--pmd-frame-rgb) / 0.25);
     border-radius: 4px;
-    background: #2a2a2a;
-    color: white;
+    background: var(--pmd-night);
+    color: var(--pmd-text);
+    font-family: inherit;
     height: 2.5em;
     box-sizing: border-box;
     font-size: 1rem;
@@ -117,39 +127,43 @@ select,
 .tab {
     padding: 0.4em 0.8em;
     cursor: pointer;
-    background: #333;
+    background: var(--pmd-stone-hi);
     margin-right: 0.2em;
     border-radius: 4px 4px 0 0;
+    font-family: var(--pmd-font-pixel);
+    font-weight: 500;
 }
 
 .tab.active {
-    background: #646cff;
-    color: white;
+    background: var(--pmd-rune);
+    color: var(--pmd-night);
 }
 
 button {
-    background-color: #646cff;
-    color: white;
+    background-color: var(--pmd-rune);
+    color: var(--pmd-night);
     border: none;
     padding: 0.6em 1.2em;
     border-radius: 4px;
     cursor: pointer;
+    font-family: var(--pmd-font-pixel);
+    font-weight: 500;
     transition: background-color 0.25s;
 }
 
 button:hover {
-    background-color: #535bf2;
+    background-color: var(--pmd-rune-hi);
 }
 
 .file-upload {
-    border: 2px dashed #666;
+    border: 2px dashed rgb(var(--pmd-frame-rgb) / 0.45);
     padding: 2em;
-    border-radius: 8px;
+    border-radius: var(--pmd-radius-sm);
     cursor: pointer;
 }
 
 .file-upload:hover {
-    border-color: #646cff;
+    border-color: var(--pmd-rune);
 }
 
 @media (max-width: 768px) {
@@ -162,11 +176,6 @@ button:hover {
         padding: 0.5rem;
         width: 100%;
         box-sizing: border-box;
-    }
-
-    h1 {
-        font-size: 1.8rem;
-        margin-top: 0.5rem;
     }
 
     .card {
@@ -187,12 +196,6 @@ button:hover {
     .file-upload p {
         font-size: 1rem !important;
         margin-bottom: 0.5rem !important;
-    }
-
-    .quiz-button {
-        padding: 0.6rem 1.2rem;
-        font-size: 1rem;
-        margin-top: 0.5rem;
     }
 
     .tabs {
@@ -238,49 +241,4 @@ button:hover {
     overflow-y: auto;
     /* Ensure it has a bit of padding to not cut off scrollbars visually if needed */
     padding-right: 5px;
-}
-
-.footer-link {
-    transition: color 0.3s ease;
-    text-decoration: none;
-    color: whitesmoke;
-}
-
-.footer-link:hover {
-    color: #FFDE00 !important;
-}
-
-.quiz-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-    color: #1a1a1a;
-    padding: 0.8rem 1.5rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    margin-top: 1rem;
-}
-
-.quiz-button:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
-    background: linear-gradient(135deg, #FFE44D 0%, #FFB733 100%);
-}
-
-.quiz-button:active {
-    transform: translateY(0) scale(0.98);
-}
-
-.quiz-button svg {
-    transition: transform 0.3s ease;
-}
-
-.quiz-button:hover svg {
-    transform: rotate(15deg);
 }

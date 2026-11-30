@@ -56,7 +56,7 @@ export const ItemsTab: React.FC<ItemsTabProps> = ({ save, onUpdate, language }) 
             <div className="tab-content">
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
-                        <tr style={{ textAlign: 'left', borderBottom: '1px solid #555' }}>
+                        <tr style={{ textAlign: 'left', borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)' }}>
                             <th>{t('Slot')}</th>
                             <th>{t('Item')}</th>
                             {showQty && <th>{t('Qty') || 'Qty'}</th>}
@@ -92,7 +92,7 @@ interface ItemRowProps {
 
 const ItemRow: React.FC<ItemRowProps> = ({ index, item, onUpdate, showQty }) => {
     return (
-        <tr style={{ borderBottom: '1px solid #333' }}>
+        <tr style={{ borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.12)' }}>
             <td>{index + 1}</td>
             <td>
                 <ItemSelect

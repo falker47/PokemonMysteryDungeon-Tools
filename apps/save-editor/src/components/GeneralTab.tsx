@@ -220,7 +220,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({ save, onUpdate, language
 
                 {/* Debug Section for Rescue Team */}
                 {save.gameType === 'RescueTeam' && (
-                    <div className="card" style={{ marginTop: '20px', border: '1px solid #555' }}>
+                    <div className="card" style={{ marginTop: '20px', border: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)' }}>
                         <h3>{t('DebugToolsRT')}</h3>
                         <p>{t('DebugToolsHint')}</p>
                         <div className="form-group">
@@ -242,9 +242,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({ save, onUpdate, language
                             </div>
                         </div>
 
-                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid #444', paddingTop: '10px' }}>
+                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid rgb(var(--pmd-frame-rgb) / 0.18)', paddingTop: '10px' }}>
                             <label>{t('ScanItemSequence')}</label>
-                            <p style={{ fontSize: '0.8em', color: '#aaa' }}>
+                            <p style={{ fontSize: '0.8em', color: 'var(--pmd-muted)' }}>
                                 Enter IDs of items you see in game, separated by commas.<br />
                                 Example from your screenshot: <b>70, 5, 73, 3, 73</b> (Oran, Cacnea, Reviver, Silver, Reviver)
                             </p>
@@ -272,9 +272,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({ save, onUpdate, language
                             </div>
                         </div>
 
-                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid #444', paddingTop: '10px' }}>
+                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid rgb(var(--pmd-frame-rgb) / 0.18)', paddingTop: '10px' }}>
                             <label>Scan for Active Pokemon (Leader)</label>
-                            <p style={{ fontSize: '0.8em', color: '#aaa' }}>
+                            <p style={{ fontSize: '0.8em', color: 'var(--pmd-muted)' }}>
                                 Enter Level and Species ID of your current leader.<br />
                                 Example: <b>15, 258</b> (Mudkip Lvl 15)
                             </p>
@@ -293,9 +293,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({ save, onUpdate, language
                             </div>
                         </div>
 
-                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid #444', paddingTop: '10px' }}>
+                        <div className="form-group" style={{ marginTop: '10px', borderTop: '1px solid rgb(var(--pmd-frame-rgb) / 0.18)', paddingTop: '10px' }}>
                             <label>Scan for Money (Held/Stored)</label>
-                            <p style={{ fontSize: '0.8em', color: '#aaa' }}>
+                            <p style={{ fontSize: '0.8em', color: 'var(--pmd-muted)' }}>
                                 Enter the exact amount of money you have in Wallet or Bank.<br />
                                 Example: <b>1500</b>
                             </p>

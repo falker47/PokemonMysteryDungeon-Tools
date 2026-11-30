@@ -2,6 +2,7 @@
 // Builds the combined GitHub Pages site into dist/:
 //
 //   dist/index.html, hub.css, hub.js   the hub (hub/)
+//   dist/shared/                        tokens.css and lang.js, which the hub loads
 //   dist/save-editor/                   apps/save-editor build
 //   dist/reverse-quiz/                  apps/reverse-quiz build
 //   dist/404.html                       sends unknown paths back to the hub
@@ -13,7 +14,7 @@
 // SITE_BASE defaults to /PokemonMysteryDungeon-Tools/ (the Pages project path).
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -22,9 +23,12 @@ const HUB = join(ROOT, 'hub')
 const APPS = ['save-editor', 'reverse-quiz']
 
 // Files the hub shares with the apps, copied at build time instead of duplicated in hub/.
+// The apps bundle shared/ themselves through the @shared alias.
 const SHARED_ASSETS = [
   ['apps/save-editor/public/favicon.ico', 'favicon.ico'],
   ['apps/save-editor/public/app-background.jpg', 'cover.jpg'],
+  ['shared/tokens.css', 'shared/tokens.css'],
+  ['shared/lang.js', 'shared/lang.js'],
 ]
 
 const prefix = (process.env.SITE_BASE ?? '/PokemonMysteryDungeon-Tools/').replace(/^\/+|\/+$/g, '')
@@ -57,14 +61,17 @@ for (const app of APPS) {
 }
 
 cpSync(HUB, DIST, { recursive: true, filter: (src) => !src.endsWith('404.html') })
-for (const [from, to] of SHARED_ASSETS) copyFileSync(join(ROOT, from), join(DIST, to))
+for (const [from, to] of SHARED_ASSETS) {
+  mkdirSync(dirname(join(DIST, to)), { recursive: true })
+  copyFileSync(join(ROOT, from), join(DIST, to))
+}
 
 // 404.html is served at any missing path, so its links must be absolute.
 const notFound = readFileSync(join(HUB, '404.html'), 'utf8').replaceAll('{{SITE_BASE}}', siteBase)
 writeFileSync(join(DIST, '404.html'), notFound)
 writeFileSync(join(DIST, '.nojekyll'), '')
 
-for (const path of ['index.html', '404.html', 'save-editor/index.html', 'reverse-quiz/index.html']) {
+for (const path of ['index.html', '404.html', 'shared/tokens.css', 'shared/lang.js', 'save-editor/index.html', 'reverse-quiz/index.html']) {
   if (!existsSync(join(DIST, path))) {
     console.error(`Missing dist/${path}`)
     process.exit(1)

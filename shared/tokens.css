@@ -1,0 +1,49 @@
+/*
+ * Design tokens shared by the hub and both tools. Colors come from the dungeon art
+ * both apps use as background.
+ *
+ *   hub         <link rel="stylesheet" href="shared/tokens.css">  (copied by scripts/build-site.mjs)
+ *   the apps    import '@shared/tokens.css' in main, before their own CSS
+ *
+ * Each color also has an -rgb channel token, so CSS and Tailwind can add alpha:
+ * rgb(var(--pmd-night-rgb) / 0.8).
+ */
+:root {
+  --pmd-night-rgb: 15 26 36;          /* #0f1a24  page background */
+  --pmd-stone-rgb: 27 41 56;          /* #1b2938  panels */
+  --pmd-stone-hi-rgb: 36 55 75;       /* #24374b  raised panels, inactive controls */
+  --pmd-frame-rgb: 207 224 240;       /* #cfe0f0  window frames and separators */
+  --pmd-rune-rgb: 242 207 74;         /* #f2cf4a  actions, current selection, titles */
+  --pmd-rune-hi-rgb: 255 226 122;     /* #ffe27a  hover on rune */
+  --pmd-moss-rgb: 121 220 203;        /* #79dccb  focus ring, confirmations */
+  --pmd-text-rgb: 237 242 245;        /* #edf2f5 */
+  --pmd-text-soft-rgb: 211 221 228;   /* #d3dde4 */
+  --pmd-muted-rgb: 163 178 190;       /* #a3b2be */
+  --pmd-shadow-rgb: 7 13 19;          /* #070d13 */
+
+  --pmd-night: rgb(var(--pmd-night-rgb));
+  --pmd-stone: rgb(var(--pmd-stone-rgb));
+  --pmd-stone-hi: rgb(var(--pmd-stone-hi-rgb));
+  --pmd-frame: rgb(var(--pmd-frame-rgb));
+  --pmd-rune: rgb(var(--pmd-rune-rgb));
+  --pmd-rune-hi: rgb(var(--pmd-rune-hi-rgb));
+  --pmd-moss: rgb(var(--pmd-moss-rgb));
+  --pmd-text: rgb(var(--pmd-text-rgb));
+  --pmd-text-soft: rgb(var(--pmd-text-soft-rgb));
+  --pmd-muted: rgb(var(--pmd-muted-rgb));
+  --pmd-shadow: rgb(var(--pmd-shadow-rgb));
+
+  /* Pixelify Sans for titles and buttons, Nunito for text. Loaded by each page's <head>. */
+  --pmd-font-pixel: 'Pixelify Sans', 'Trebuchet MS', system-ui, sans-serif;
+  --pmd-font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --pmd-radius-sm: 8px;    /* buttons, switches, inputs */
+  --pmd-radius-md: 12px;   /* windows and panels */
+
+  /* Menu windows from the games: a hard pixel shadow and a double inner frame. */
+  --pmd-shadow-sm: 3px 3px 0 var(--pmd-shadow);
+  --pmd-shadow-md: 6px 6px 0 var(--pmd-shadow);
+  --pmd-window-bevel: inset 0 0 0 3px rgb(var(--pmd-night-rgb) / 0.9), inset 0 0 0 5px rgb(var(--pmd-frame-rgb) / 0.25);
+
+  color-scheme: dark;
+}

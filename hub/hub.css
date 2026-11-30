@@ -1,22 +1,4 @@
-/* Hub for the two tools. Colors come from the dungeon art both apps use as background. */
-:root {
-  --night: #0f1a24;
-  --stone: #1b2938;
-  --stone-hi: #24374b;
-  --frame: #cfe0f0;
-  --rune: #f2cf4a;
-  --rune-hi: #ffe27a;
-  --moss: #79dccb;
-  --text: #edf2f5;
-  --text-soft: #d3dde4;
-  --muted: #a3b2be;
-  --shadow: #070d13;
-
-  --font-pixel: 'Pixelify Sans', 'Trebuchet MS', system-ui, sans-serif;
-  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  color-scheme: dark;
-}
+/* Hub for the two tools. Colors, fonts, radii and shadows come from shared/tokens.css. */
 
 *,
 *::before,
@@ -34,9 +16,9 @@ body {
   isolation: isolate;
   margin: 0;
   min-height: 100vh;
-  background: var(--night);
-  color: var(--text);
-  font-family: var(--font-body);
+  background: var(--pmd-night);
+  color: var(--pmd-text);
+  font-family: var(--pmd-font-body);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -57,12 +39,12 @@ body::before {
 }
 
 body::after {
-  background: linear-gradient(180deg, rgba(15, 26, 36, 0.6) 0%, rgba(15, 26, 36, 0.78) 50%, var(--night) 100%);
+  background: linear-gradient(180deg, rgb(var(--pmd-night-rgb) / 0.6) 0%, rgb(var(--pmd-night-rgb) / 0.78) 50%, var(--pmd-night) 100%);
 }
 
 ::selection {
-  background: var(--rune);
-  color: var(--night);
+  background: var(--pmd-rune);
+  color: var(--pmd-night);
 }
 
 a {
@@ -70,7 +52,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--moss);
+  outline: 3px solid var(--pmd-moss);
   outline-offset: 3px;
 }
 
@@ -93,10 +75,10 @@ a {
 
 .lang {
   display: inline-flex;
-  border: 2px solid var(--frame);
-  border-radius: 8px;
-  background: rgba(15, 26, 36, 0.7);
-  box-shadow: 3px 3px 0 var(--shadow);
+  border: 2px solid var(--pmd-frame);
+  border-radius: var(--pmd-radius-sm);
+  background: rgb(var(--pmd-night-rgb) / 0.7);
+  box-shadow: var(--pmd-shadow-sm);
   overflow: hidden;
 }
 
@@ -107,32 +89,32 @@ a {
   padding: 0 12px;
   border: 0;
   background: transparent;
-  color: var(--text-soft);
-  font: 500 1rem/1 var(--font-pixel);
+  color: var(--pmd-text-soft);
+  font: 500 1rem/1 var(--pmd-font-pixel);
   cursor: pointer;
 }
 
 .lang button + button {
-  border-left: 2px solid rgba(207, 224, 240, 0.35);
+  border-left: 2px solid rgb(var(--pmd-frame-rgb) / 0.35);
 }
 
 .lang button:hover {
-  color: var(--text);
-  background: rgba(207, 224, 240, 0.12);
+  color: var(--pmd-text);
+  background: rgb(var(--pmd-frame-rgb) / 0.12);
 }
 
 .lang button[aria-pressed='true'] {
-  background: var(--rune);
-  color: var(--night);
+  background: var(--pmd-rune);
+  color: var(--pmd-night);
 }
 
 .lang button:focus-visible {
   outline-offset: -5px;
-  outline-color: var(--night);
+  outline-color: var(--pmd-night);
 }
 
 .lang button[aria-pressed='false']:focus-visible {
-  outline-color: var(--moss);
+  outline-color: var(--pmd-moss);
 }
 
 /* Title */
@@ -143,19 +125,19 @@ a {
 h1 {
   max-width: 16ch;
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--pmd-font-pixel);
   font-weight: 700;
   font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
   line-height: 1.02;
   letter-spacing: 0.01em;
-  text-shadow: 0.06em 0.06em 0 var(--shadow);
+  text-shadow: 0.06em 0.06em 0 var(--pmd-shadow);
   text-wrap: balance;
 }
 
 .lede {
   max-width: 50ch;
   margin: 22px 0 0;
-  color: var(--text-soft);
+  color: var(--pmd-text-soft);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
 }
 
@@ -179,19 +161,16 @@ h1 {
   display: flex;
   flex-direction: column;
   padding: 24px 24px 26px 46px;
-  border: 2px solid var(--frame);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(36, 55, 75, 0.95) 0%, rgba(27, 41, 56, 0.95) 100%);
-  box-shadow:
-    inset 0 0 0 3px rgba(15, 26, 36, 0.9),
-    inset 0 0 0 5px rgba(207, 224, 240, 0.25),
-    6px 6px 0 var(--shadow);
+  border: 2px solid var(--pmd-frame);
+  border-radius: var(--pmd-radius-md);
+  background: linear-gradient(180deg, rgb(var(--pmd-stone-hi-rgb) / 0.95) 0%, rgb(var(--pmd-stone-rgb) / 0.95) 100%);
+  box-shadow: var(--pmd-window-bevel), var(--pmd-shadow-md);
 }
 
 .window h2 {
   position: relative;
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--pmd-font-pixel);
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.15;
@@ -205,7 +184,7 @@ h1 {
   left: -26px;
   width: 13px;
   height: 16px;
-  background: var(--rune);
+  background: var(--pmd-rune);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   opacity: 0;
 }
@@ -224,7 +203,7 @@ h1 {
 .value {
   max-width: 46ch;
   margin: 12px 0 0;
-  color: var(--text-soft);
+  color: var(--pmd-text-soft);
 }
 
 .games {
@@ -232,7 +211,7 @@ h1 {
 }
 
 .games dt {
-  color: var(--muted);
+  color: var(--pmd-muted);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -249,12 +228,12 @@ h1 {
   min-height: 46px;
   margin-top: auto;
   padding: 0 24px;
-  border-radius: 8px;
-  background: var(--rune);
-  color: var(--night);
-  font: 700 1.125rem/1 var(--font-pixel);
+  border-radius: var(--pmd-radius-sm);
+  background: var(--pmd-rune);
+  color: var(--pmd-night);
+  font: 700 1.125rem/1 var(--pmd-font-pixel);
   text-decoration: none;
-  box-shadow: 3px 3px 0 var(--shadow);
+  box-shadow: var(--pmd-shadow-sm);
 }
 
 /* The whole window opens the tool. */
@@ -262,23 +241,23 @@ h1 {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--pmd-radius-md);
 }
 
 .window:hover .open {
-  background: var(--rune-hi);
+  background: var(--pmd-rune-hi);
 }
 
 .open:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow);
+  box-shadow: 1px 1px 0 var(--pmd-shadow);
 }
 
 /* Footer */
 .foot {
   margin-top: auto;
   padding: 64px 0 32px;
-  color: var(--muted);
+  color: var(--pmd-muted);
   font-size: 0.9375rem;
 }
 
@@ -287,12 +266,12 @@ h1 {
 }
 
 .foot a {
-  color: var(--text-soft);
+  color: var(--pmd-text-soft);
   text-underline-offset: 3px;
 }
 
 .foot a:hover {
-  color: var(--rune);
+  color: var(--pmd-rune);
 }
 
 .foot .fine {

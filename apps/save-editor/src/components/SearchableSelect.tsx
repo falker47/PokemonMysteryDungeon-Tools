@@ -78,8 +78,8 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, val
                         left: 0,
                         right: 0,
                         zIndex: 1000,
-                        backgroundColor: '#333',
-                        border: '1px solid #555',
+                        backgroundColor: 'var(--pmd-stone-hi)',
+                        border: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)',
                         maxHeight: '200px',
                         display: 'flex',
                         flexDirection: 'column'
@@ -95,9 +95,9 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, val
                                 boxSizing: 'border-box',
                                 padding: '5px',
                                 border: 'none',
-                                borderBottom: '1px solid #555',
-                                backgroundColor: '#222',
-                                color: '#fff',
+                                borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)',
+                                backgroundColor: 'var(--pmd-night)',
+                                color: 'var(--pmd-text)',
                                 outline: 'none'
                             }}
                         />
@@ -113,8 +113,8 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, val
                                         style={{
                                             padding: '5px',
                                             cursor: 'pointer',
-                                            backgroundColor: value === opt.id ? '#444' : 'transparent',
-                                            borderBottom: '1px solid #444'
+                                            backgroundColor: value === opt.id ? 'rgb(var(--pmd-frame-rgb) / 0.16)' : 'transparent',
+                                            borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.18)'
                                         }}
                                         className="searchable-option"
                                     >
@@ -122,7 +122,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, val
                                     </div>
                                 ))
                             ) : (
-                                <div style={{ padding: '5px', color: '#999' }}>No results</div>
+                                <div style={{ padding: '5px', color: 'var(--pmd-muted)' }}>No results</div>
                             )}
                         </div>
                     </div>
@@ -131,7 +131,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, val
             <style>
                 {`
                 .searchable-option:hover {
-                    background-color: #555 !important;
+                    background-color: rgb(var(--pmd-frame-rgb) / 0.24) !important;
                 }
                 `}
             </style>

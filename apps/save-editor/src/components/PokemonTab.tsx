@@ -62,7 +62,7 @@ export const PokemonTab: React.FC<PokemonTabProps> = ({ save, onUpdate, language
                     <div style={{ flex: 1, overflowY: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
-                                <tr style={{ textAlign: 'left', borderBottom: '1px solid #555' }}>
+                                <tr style={{ textAlign: 'left', borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)' }}>
                                     <th>{t('ID')}</th>
                                     <th>{t('Name')}</th>
                                     <th>{t('Lvl')}</th>
@@ -88,7 +88,7 @@ export const PokemonTab: React.FC<PokemonTabProps> = ({ save, onUpdate, language
                                     }
 
                                     return (
-                                        <tr key={index} style={{ borderBottom: '1px solid #333', height: '32px' }}>
+                                        <tr key={index} style={{ borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.12)', height: '32px' }}>
                                             <td>{index + 1}</td>
                                             <td>{pkm.isValid ? pkm.nickname : '---'}</td>
                                             <td>{pkm.isValid ? pkm.level : '-'}</td>
@@ -135,7 +135,7 @@ export const PokemonTab: React.FC<PokemonTabProps> = ({ save, onUpdate, language
                     <div style={{ flex: 1, overflowY: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
-                                <tr style={{ textAlign: 'left', borderBottom: '1px solid #555' }}>
+                                <tr style={{ textAlign: 'left', borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.25)' }}>
                                     <th>#</th>
                                     <th>{t('Name')}</th>
                                     <th>{t('Lvl')}</th>
@@ -146,7 +146,7 @@ export const PokemonTab: React.FC<PokemonTabProps> = ({ save, onUpdate, language
                             </thead>
                             <tbody>
                                 {list.map((pkm, idx) => (
-                                    <tr key={idx} style={{ borderBottom: '1px solid #333', height: '32px' }}>
+                                    <tr key={idx} style={{ borderBottom: '1px solid rgb(var(--pmd-frame-rgb) / 0.12)', height: '32px' }}>
                                         <td>{idx + 1}</td>
                                         <td>{pkm.isValid ? pkm.nickname : '---'}</td>
                                         <td>{pkm.isValid ? pkm.level : '-'}</td>

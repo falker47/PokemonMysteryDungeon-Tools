@@ -1,7 +1,8 @@
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  /* with the 8px of InnerApp, the top bar sits 32px down as in the Save Editor */
+  padding: 1.5rem 2rem 2rem;
   text-align: center;
 }
 
@@ -47,15 +48,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(var(--pmd-shadow-rgb) / 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(252, 163, 17, 0.6);
+  background: rgb(var(--pmd-rune-rgb) / 0.6);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(252, 163, 17, 0.8);
+  background: rgb(var(--pmd-rune-rgb) / 0.8);
 }

@@ -1,12 +1,15 @@
 import { useState } from 'react';
+import { readLang, saveLang } from '@shared/lang.js';
 import { translations, natureTranslations, gameVersionTranslations } from '../utils/translations';
-import { LanguageContext } from './language-context';
+import { LanguageContext, QUIZ_LANGUAGES } from './language-context';
 
 export function LanguageProvider({ children }) {
-    const [language, setLanguage] = useState('en');
+    // Shared with the hub and the Save Editor; de, es and fr show English here.
+    const [language, setLanguageState] = useState(() => readLang(QUIZ_LANGUAGES));
 
-    const toggleLanguage = () => {
-        setLanguage(prev => prev === 'en' ? 'it' : 'en');
+    const setLanguage = (lang) => {
+        setLanguageState(lang);
+        saveLang(lang);
     };
 
     const t = (key) => translations[language][key] || key;
@@ -24,7 +27,7 @@ export function LanguageProvider({ children }) {
     };
 
     return (
-        <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t, translateNature, translateGame }}>
+        <LanguageContext.Provider value={{ language, setLanguage, t, translateNature, translateGame }}>
             {children}
         </LanguageContext.Provider>
     );

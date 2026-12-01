@@ -1,5 +1,6 @@
-# Live Save Editor site (pokemonmysterydungeon-saveditor.netlify.app).
-# The app moved to apps/save-editor; command and publish are relative to base.
+# Old Save Editor site (pokemonmysterydungeon-saveditor.netlify.app).
+# The tools now live on GitHub Pages: every path redirects there.
+# The build settings stay as they were, so Netlify keeps deploying.
 [build]
   base = "apps/save-editor"
   command = "npm run build"
@@ -7,5 +8,6 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "https://falker47.github.io/PokemonMysteryDungeon-Tools/save-editor/"
+  status = 301
+  force = true

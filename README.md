@@ -54,11 +54,13 @@ npm run serve:site              # http://127.0.0.1:4173/PokemonMysteryDungeon-To
 npm run check:site              # pages, resources, images, navigation and language (add -- --screenshots <dir>)
 ```
 
-Each app reads its Vite `base` from `SITE_BASE`: `build:site` sets it, while a plain `npm run build` inside an app still builds for `/`. In that build the top bar links to the live site above, which keeps the Save Editor on Netlify working until its old address redirects here.
+Each app reads its Vite `base` from `SITE_BASE`: `build:site` sets it, while a plain `npm run build` inside an app still builds for `/`. In that build the top bar links to the live site above.
 
 ## Deployment
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site on every push to `main`, runs the browser check and publishes `dist/` to GitHub Pages only if the check passes.
+
+The old Netlify addresses redirect here with a 301: `pokemonmysterydungeon-saveditor.netlify.app` through [`netlify.toml`](netlify.toml), and `pokemonmysterydungeon-reversequiz.netlify.app` through `pmd-app/public/_redirects` in the old Reverse Quiz repository.
 
 ## Provenance and licensing
 
